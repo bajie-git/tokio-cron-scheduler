@@ -355,7 +355,7 @@ impl JobsSchedulerLocked {
     /// `next_tick_for_job` returns the date/time for when the next tick will
     /// be for a job
     pub async fn next_tick_for_job(
-        &mut self,
+        &self,
         job_id: Uuid,
     ) -> Result<Option<DateTime<Utc>>, JobSchedulerError> {
         if !self.inited().await {
